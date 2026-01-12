@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>벽돌깨기 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>벽돌깨기 게임</h1>
+        <div class="game-info">
+            <div class="info-item">
+                <span>점수: <span id="score">0</span></span>
+            </div>
+            <div class="info-item">
+                <span>최고점수: <span id="highScore">0</span></span>
+            </div>
+            <div class="info-item">
+                <span>스테이지: <span id="stage">1</span></span>
+            </div>
+            <div class="info-item">
+                <span>생명: <span id="lives">3</span></span>
+            </div>
+            <div class="info-item">
+                <span>콤보: <span id="combo">0</span></span>
+            </div>
+        </div>
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <div id="startScreen" class="start-screen">
+                <h2>벽돌깨기 게임</h2>
+                <p>마우스를 움직여 패들을 조작하세요</p>
+                <p>클릭하면 시작합니다</p>
+                <p class="hint">Space: 일시정지</p>
+            </div>
+            <div id="pauseScreen" class="pause-screen hidden">
+                <h2>일시정지</h2>
+                <p>Space를 눌러 계속하세요</p>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="pauseBtn">일시정지 (Space)</button>
+            <button id="resetBtn">다시 시작</button>
+        </div>
+        <div id="gameOver" class="game-over hidden">
+            <h2 id="gameOverText">게임 오버</h2>
+            <p>최종 점수: <span id="finalScore">0</span></p>
+            <p>최고 점수: <span id="finalHighScore">0</span></p>
+            <button id="restartBtn">다시 시작</button>
+        </div>
+        <div id="stageClear" class="stage-clear hidden">
+            <h2>스테이지 클리어!</h2>
+            <p>점수: <span id="clearScore">0</span></p>
+            <p>다음 스테이지로 진행합니다...</p>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

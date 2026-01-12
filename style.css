@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 900px;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    gap: 10px;
+}
+
+.info-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 5px;
+    backdrop-filter: blur(10px);
+}
+
+.canvas-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+#gameCanvas {
+    background: #1a1a2e;
+    border: 3px solid #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: block;
+    cursor: none;
+}
+
+.start-screen,
+.pause-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    min-width: 300px;
+}
+
+.start-screen h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #4ECDC4;
+}
+
+.start-screen p {
+    margin: 10px 0;
+    font-size: 1.1em;
+}
+
+.start-screen .hint {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+.pause-screen h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #ff9800;
+}
+
+.controls {
+    margin-top: 20px;
+}
+
+button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin: 5px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#pauseBtn {
+    background: #ff9800;
+}
+
+#pauseBtn:hover {
+    background: #e68900;
+}
+
+#resetBtn {
+    background: #f44336;
+}
+
+#resetBtn:hover {
+    background: #da190b;
+}
+
+.game-over,
+.stage-clear {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    min-width: 350px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.game-over h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #ff6b6b;
+}
+
+.stage-clear h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #4ECDC4;
+}
+
+.game-over p,
+.stage-clear p {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+#restartBtn {
+    background: #2196F3;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#restartBtn:hover {
+    background: #0b7dda;
+}
+
+/* 화면 흔들림 효과 */
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
